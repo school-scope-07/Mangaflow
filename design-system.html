@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MangaFlow Design System</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #1a1a2e;
+      --secondary: #010ec1;
+      --bg-default: #f0f2f5;
+      --bg-paper: #ffffff;
+      --text-primary: #1a1a2e;
+      --text-secondary: #555770;
+      --accent: rgba(87, 88, 92, 1);
+      --radius-global: 12px;
+      --radius-button: 8px;
+      --radius-card: 16px;
+      --shadow-card: 0 2px 12px rgba(0,0,0,0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Roboto', 'Helvetica', 'Arial', sans-serif;
+      background: var(--bg-default);
+      color: var(--text-primary);
+      min-height: 100vh;
+      padding: 48px 32px;
+    }
+
+    /* Header */
+    .ds-header {
+      display: flex;
+      align-items: flex-end;
+      gap: 16px;
+      margin-bottom: 56px;
+      border-bottom: 2px solid var(--primary);
+      padding-bottom: 24px;
+    }
+    .ds-header h1 {
+      font-size: 36px;
+      font-weight: 700;
+      color: var(--primary);
+      letter-spacing: -1px;
+    }
+    .ds-header .badge {
+      font-family: 'Space Mono', monospace;
+      font-size: 11px;
+      background: var(--secondary);
+      color: #fff;
+      padding: 4px 10px;
+      border-radius: 4px;
+      margin-bottom: 6px;
+      letter-spacing: 0.5px;
+    }
+
+    /* Section */
+    .section {
+      margin-bottom: 56px;
+    }
+    .section-label {
+      font-family: 'Space Mono', monospace;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .section-label::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: #dde0e6;
+    }
+
+    /* Color Grid */
+    .color-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      gap: 16px;
+    }
+    .color-swatch {
+      background: var(--bg-paper);
+      border-radius: var(--radius-global);
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+      cursor: default;
+    }
+    .color-swatch:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+    }
+    .swatch-block {
+      height: 80px;
+      width: 100%;
+    }
+    .swatch-info {
+      padding: 10px 14px 12px;
+    }
+    .swatch-name {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 2px;
+    }
+    .swatch-hex {
+      font-family: 'Space Mono', monospace;
+      font-size: 11px;
+      color: var(--text-secondary);
+    }
+
+    /* Typography */
+    .type-stack {
+      background: var(--bg-paper);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-card);
+      padding: 32px 36px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+    .type-row {
+      display: grid;
+      grid-template-columns: 100px 1fr;
+      align-items: baseline;
+      gap: 24px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid #edf0f4;
+    }
+    .type-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .type-meta {
+      font-family: 'Space Mono', monospace;
+      font-size: 10px;
+      color: var(--text-secondary);
+      line-height: 1.4;
+    }
+    .type-meta strong { display: block; color: var(--primary); font-size: 11px; margin-bottom: 2px; }
+    .t-h1 { font-size: 40px; font-weight: 700; color: var(--text-primary); line-height: 1.1; }
+    .t-h2 { font-size: 32px; font-weight: 700; color: var(--text-primary); line-height: 1.15; }
+    .t-h4 { font-size: 24px; font-weight: 800; color: var(--text-primary); }
+    .t-h5 { font-size: 20px; font-weight: 700; color: var(--text-primary); }
+    .t-h6 { font-size: 16px; font-weight: 600; color: var(--text-primary); }
+    .t-body1 { font-size: 16px; font-weight: 400; color: var(--text-primary); }
+    .t-body2 { font-size: 14px; font-weight: 400; color: var(--text-secondary); }
+    .t-overline { font-size: 11px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--accent); }
+
+    /* Shape */
+    .shape-grid {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .shape-card {
+      background: var(--bg-paper);
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 140px;
+      height: 110px;
+    }
+    .shape-label {
+      font-family: 'Space Mono', monospace;
+      font-size: 10px;
+      color: var(--text-secondary);
+      text-align: center;
+    }
+    .shape-label strong { display: block; color: var(--primary); }
+
+    /* Components */
+    .component-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 20px;
+    }
+    .component-card {
+      background: var(--bg-paper);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-card);
+      padding: 28px;
+    }
+    .component-title {
+      font-family: 'Space Mono', monospace;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      margin-bottom: 20px;
+    }
+    .component-demo {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Roboto', sans-serif;
+      font-weight: 600;
+      font-size: 14px;
+      text-transform: none;
+      border-radius: var(--radius-button);
+      border: none;
+      padding: 10px 24px;
+      cursor: pointer;
+      transition: opacity 0.15s, transform 0.1s;
+    }
+    .btn:hover { opacity: 0.88; transform: translateY(-1px); }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-secondary { background: var(--secondary); color: #fff; }
+    .btn-outlined { background: transparent; border: 1.5px solid var(--primary); color: var(--primary); }
+    .btn-row { display: flex; gap: 10px; flex-wrap: wrap; }
+
+    /* Card */
+    .demo-card {
+      background: var(--bg-default);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-card);
+      padding: 20px;
+    }
+    .demo-card-title { font-weight: 700; font-size: 15px; margin-bottom: 6px; }
+    .demo-card-body { font-size: 13px; color: var(--text-secondary); }
+
+    /* TextField */
+    .demo-input {
+      width: 100%;
+      padding: 12px 14px;
+      font-family: 'Roboto', sans-serif;
+      font-size: 14px;
+      border: 1.5px solid #c8ccd6;
+      border-radius: var(--radius-global);
+      outline: none;
+      color: var(--text-primary);
+      background: var(--bg-paper);
+      transition: border-color 0.15s;
+    }
+    .demo-input:focus { border-color: var(--secondary); }
+
+    /* Elevation strip */
+    .elevation-row {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .elevation-box {
+      background: var(--bg-paper);
+      border-radius: var(--radius-global);
+      width: 110px;
+      height: 80px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Space Mono', monospace;
+      font-size: 10px;
+      color: var(--text-secondary);
+      flex-direction: column;
+      gap: 4px;
+    }
+    .el-0 { box-shadow: none; border: 1px solid #edf0f4; }
+    .el-1 { box-shadow: 0 1px 4px rgba(0,0,0,0.06); }
+    .el-2 { box-shadow: var(--shadow-card); }
+    .el-3 { box-shadow: 0 4px 20px rgba(0,0,0,0.12); }
+
+    /* Animated entrance */
+    .section { opacity: 0; transform: translateY(16px); animation: fadeUp 0.5s ease forwards; }
+    .section:nth-child(1) { animation-delay: 0.05s; }
+    .section:nth-child(2) { animation-delay: 0.12s; }
+    .section:nth-child(3) { animation-delay: 0.19s; }
+    .section:nth-child(4) { animation-delay: 0.26s; }
+    .section:nth-child(5) { animation-delay: 0.33s; }
+    .section:nth-child(6) { animation-delay: 0.40s; }
+
+    @keyframes fadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="ds-header">
+    <h1>MangaFlow Design System</h1>
+    <div class="badge">theme.ts · MUI v5</div>
+  </div>
+
+  <!-- COLORS -->
+  <div class="section">
+    <div class="section-label">Color Palette</div>
+    <div class="color-grid">
+      <div class="color-swatch">
+        <div class="swatch-block" style="background:#1a1a2e"></div>
+        <div class="swatch-info">
+          <div class="swatch-name">primary.main</div>
+          <div class="swatch-hex">#1a1a2e · Deep Navy</div>
+        </div>
+      </div>
+      <div class="color-swatch">
+        <div class="swatch-block" style="background:#ffffff; border-bottom:1px solid #eee;"></div>
+        <div class="swatch-info">
+          <div class="swatch-name">primary.contrastText</div>
+          <div class="swatch-hex">#ffffff · White</div>
+        </div>
+      </div>
+      <div class="color-swatch">
+        <div class="swatch-block" style="background:#010ec1"></div>
+        <div class="swatch-info">
+          <div class="swatch-name">secondary.main</div>
+          <div class="swatch-hex">#010ec1 · Electric Blue</div>
+        </div>
+      </div>
+      <div class="color-swatch">
+        <div class="swatch-block" style="background:#f0f2f5"></div>
+        <div class="swatch-info">
+          <div class="swatch-name">background.default</div>
+          <div class="swatch-hex">#f0f2f5 · Light Gray</div>
+        </div>
+      </div>
+      <div class="color-swatch">
+        <div class="swatch-block" style="background:#ffffff; border-bottom:1px solid #eee;"></div>
+        <div class="swatch-info">
+          <div class="swatch-name">background.paper</div>
+          <div class="swatch-hex">#ffffff · Paper White</div>
+        </div>
+      </div>
+      <div class="color-swatch">
+        <div class="swatch-block" style="background:#1a1a2e"></div>
+        <div class="swatch-info">
+          <div class="swatch-name">text.primary</div>
+          <div class="swatch-hex">#1a1a2e · Deep Navy</div>
+        </div>
+      </div>
+      <div class="color-swatch">
+        <div class="swatch-block" style="background:#555770"></div>
+        <div class="swatch-info">
+          <div class="swatch-name">text.secondary</div>
+          <div class="swatch-hex">#555770 · Muted Gray-Blue</div>
+        </div>
+      </div>
+      <div class="color-swatch">
+        <div class="swatch-block" style="background:rgba(87,88,92,1)"></div>
+        <div class="swatch-info">
+          <div class="swatch-name">overline accent</div>
+          <div class="swatch-hex">#57585C · Charcoal</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TYPOGRAPHY -->
+  <div class="section">
+    <div class="section-label">Typography</div>
+    <div class="type-stack">
+      <div class="type-row">
+        <div class="type-meta"><strong>H1</strong>40px · w700</div>
+        <div class="t-h1">Manga Story</div>
+      </div>
+      <div class="type-row">
+        <div class="type-meta"><strong>H2</strong>32px · w700</div>
+        <div class="t-h2">Character Setup</div>
+      </div>
+      <div class="type-row">
+        <div class="type-meta"><strong>H4</strong>24px · w800</div>
+        <div class="t-h4">Your Storyboard</div>
+      </div>
+      <div class="type-row">
+        <div class="type-meta"><strong>H5</strong>20px · w700</div>
+        <div class="t-h5">Panel Editor</div>
+      </div>
+      <div class="type-row">
+        <div class="type-meta"><strong>H6</strong>16px · w600</div>
+        <div class="t-h6">Scene Description</div>
+      </div>
+      <div class="type-row">
+        <div class="type-meta"><strong>Body 1</strong>16px · w400</div>
+        <div class="t-body1">The hero stands at the edge of the city, wind in their cape.</div>
+      </div>
+      <div class="type-row">
+        <div class="type-meta"><strong>Body 2</strong>14px · w400</div>
+        <div class="t-body2">Generate panels automatically from your story idea using AI.</div>
+      </div>
+      <div class="type-row">
+        <div class="type-meta"><strong>Overline</strong>11px · w700<br/>tracked · uppercase</div>
+        <div class="t-overline">Step 2 of 3</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SHAPE -->
+  <div class="section">
+    <div class="section-label">Shape &amp; Border Radius</div>
+    <div class="shape-grid">
+      <div class="shape-card" style="border-radius: 0; box-shadow: var(--shadow-card);">
+        <div class="shape-label"><strong>0px</strong>Sharp</div>
+      </div>
+      <div class="shape-card" style="border-radius: var(--radius-button); box-shadow: var(--shadow-card);">
+        <div class="shape-label"><strong>8px</strong>Button</div>
+      </div>
+      <div class="shape-card" style="border-radius: var(--radius-global); box-shadow: var(--shadow-card);">
+        <div class="shape-label"><strong>12px</strong>Global</div>
+      </div>
+      <div class="shape-card" style="border-radius: var(--radius-card); box-shadow: var(--shadow-card);">
+        <div class="shape-label"><strong>16px</strong>Card</div>
+      </div>
+      <div class="shape-card" style="border-radius: 999px; box-shadow: var(--shadow-card);">
+        <div class="shape-label"><strong>999px</strong>Pill</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ELEVATION -->
+  <div class="section">
+    <div class="section-label">Elevation &amp; Shadow</div>
+    <div class="elevation-row">
+      <div class="elevation-box el-0"><span>none</span><span>Flat</span></div>
+      <div class="elevation-box el-1"><span>dp 1</span><span>Subtle</span></div>
+      <div class="elevation-box el-2"><span>dp 2</span><span>Card ✓</span></div>
+      <div class="elevation-box el-3"><span>dp 3</span><span>Raised</span></div>
+    </div>
+  </div>
+
+  <!-- COMPONENTS -->
+  <div class="section">
+    <div class="section-label">Component Overrides</div>
+    <div class="component-grid">
+
+      <div class="component-card">
+        <div class="component-title">MuiButton</div>
+        <div class="component-demo">
+          <div class="btn-row">
+            <button class="btn btn-primary">Primary</button>
+            <button class="btn btn-secondary">Secondary</button>
+          </div>
+          <div class="btn-row">
+            <button class="btn btn-outlined">Outlined</button>
+          </div>
+          <div style="font-family:'Space Mono',monospace;font-size:10px;color:var(--text-secondary);line-height:1.7;margin-top:4px;">
+            textTransform: none<br/>
+            fontWeight: 600<br/>
+            borderRadius: 8px
+          </div>
+        </div>
+      </div>
+
+      <div class="component-card">
+        <div class="component-title">MuiCard</div>
+        <div class="component-demo">
+          <div class="demo-card">
+            <div class="demo-card-title">Panel 01 — The Arrival</div>
+            <div class="demo-card-body">A lone figure descends from the sky, silhouetted against a crimson dusk.</div>
+          </div>
+          <div style="font-family:'Space Mono',monospace;font-size:10px;color:var(--text-secondary);line-height:1.7;margin-top:4px;">
+            borderRadius: 16px<br/>
+            boxShadow: 0 2px 12px rgba(0,0,0,0.08)
+          </div>
+        </div>
+      </div>
+
+      <div class="component-card">
+        <div class="component-title">MuiTextField</div>
+        <div class="component-demo">
+          <input class="demo-input" type="text" placeholder="Describe your story idea…" />
+          <input class="demo-input" type="text" value="Hero returns to hometown" readonly />
+          <div style="font-family:'Space Mono',monospace;font-size:10px;color:var(--text-secondary);line-height:1.7;margin-top:4px;">
+            variant: outlined (default)<br/>
+            borderRadius: 12px
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- FONT FAMILY -->
+  <div class="section">
+    <div class="section-label">Font Family</div>
+    <div style="background:var(--bg-paper);border-radius:var(--radius-card);box-shadow:var(--shadow-card);padding:28px 32px;display:flex;gap:40px;flex-wrap:wrap;align-items:center;">
+      <div>
+        <div style="font-family:'Space Mono',monospace;font-size:10px;color:var(--text-secondary);margin-bottom:8px;">PRIMARY</div>
+        <div style="font-size:22px;font-weight:500;font-family:'Roboto',sans-serif;">Roboto</div>
+        <div style="font-size:13px;color:var(--text-secondary);font-family:'Space Mono',monospace;margin-top:4px;">'Roboto', 'Helvetica', 'Arial', sans-serif</div>
+      </div>
+      <div style="width:1px;height:60px;background:#edf0f4;"></div>
+      <div style="font-family:'Roboto',sans-serif;color:var(--text-secondary);font-size:14px;line-height:2;">
+        <span style="font-weight:400;">Regular 400</span> &nbsp;·&nbsp;
+        <span style="font-weight:500;">Medium 500</span> &nbsp;·&nbsp;
+        <span style="font-weight:600;">Semi 600</span> &nbsp;·&nbsp;
+        <span style="font-weight:700;">Bold 700</span> &nbsp;·&nbsp;
+        <span style="font-weight:800;">Extra 800</span>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>
